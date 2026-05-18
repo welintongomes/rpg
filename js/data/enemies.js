@@ -1,0 +1,22 @@
+export const ENEMIES = {
+  goblin: { name: 'Goblin', spr: '👺', hp: 45, atk: 12, def: 5, spd: 10, xp: 25, g: [8, 18], type: 'physical' },
+  wolf: { name: 'Lobo Sombrio', spr: '🐺', hp: 55, atk: 16, def: 6, spd: 16, xp: 30, g: [6, 14], type: 'physical' },
+  bandit: { name: 'Bandido', spr: '🦹', hp: 65, atk: 18, def: 10, spd: 11, xp: 38, g: [15, 30], type: 'physical' },
+  treant: { name: 'Treant Sombrio', spr: '🌳', hp: 90, atk: 20, def: 18, spd: 5, xp: 52, g: [12, 26], type: 'physical' },
+  forest_dragon: { name: '🐉 DRAGÃO DA FLORESTA', spr: '🐲', hp: 260, atk: 36, def: 20, spd: 13, xp: 220, g: [85, 160], type: 'magic', boss: 1 },
+  bat: { name: 'Morcego Vampírico', spr: '🦇', hp: 50, atk: 15, def: 8, spd: 19, xp: 42, g: [5, 12], type: 'physical' },
+  skeleton: { name: 'Esqueleto Guerreiro', spr: '💀', hp: 70, atk: 20, def: 16, spd: 8, xp: 58, g: [10, 22], type: 'physical' },
+  slime: { name: 'Slime Ácido', spr: '🫧', hp: 80, atk: 14, def: 22, spd: 5, xp: 62, g: [8, 18], type: 'magic' },
+  cave_troll: { name: 'Troll das Cavernas', spr: '👹', hp: 115, atk: 28, def: 24, spd: 7, xp: 85, g: [22, 44], type: 'physical' },
+  cave_giant: { name: '⚡ GIGANTE DAS CAVERNAS', spr: '🗿', hp: 400, atk: 50, def: 32, spd: 8, xp: 380, g: [130, 220], type: 'physical', boss: 1 },
+  ghost: { name: 'Fantasma Ancião', spr: '👻', hp: 60, atk: 22, def: 5, spd: 15, xp: 68, g: [15, 30], type: 'magic' },
+  sorcerer: { name: 'Feiticeiro Negro', spr: '🧙‍♂️', hp: 78, atk: 32, def: 10, spd: 14, xp: 85, g: [22, 45], type: 'magic' },
+  vampire: { name: 'Vampiro Nobre', spr: '🧛', hp: 105, atk: 30, def: 18, spd: 17, xp: 100, g: [32, 65], type: 'physical', drain: 1 },
+  dark_knight: { name: 'Cavaleiro das Trevas', spr: '🦾', hp: 135, atk: 36, def: 30, spd: 11, xp: 118, g: [28, 55], type: 'physical' },
+  castle_lord: { name: '👑 LORDE DO CASTELO', spr: '🧟', hp: 550, atk: 58, def: 38, spd: 15, xp: 550, g: [220, 380], type: 'magic', boss: 1 },
+  fire_elemental: { name: 'Elemental de Fogo', spr: '🔥', hp: 90, atk: 36, def: 15, spd: 16, xp: 108, g: [26, 48], type: 'magic' },
+  lava_golem: { name: 'Golem de Lava', spr: '🗻', hp: 155, atk: 32, def: 38, spd: 5, xp: 128, g: [32, 58], type: 'physical' },
+  demon: { name: 'Demônio Menor', spr: '😈', hp: 125, atk: 42, def: 22, spd: 19, xp: 140, g: [38, 70], type: 'magic' },
+  hellhound: { name: 'Cão do Inferno', spr: '🐕‍🦺', hp: 115, atk: 40, def: 19, spd: 24, xp: 122, g: [22, 45], type: 'physical' },
+  volcano_overlord: { name: '🌋 OVERLORD DO VULCÃO', spr: '👿', hp: 750, atk: 72, def: 48, spd: 20, xp: 850, g: [380, 650], type: 'magic', boss: 1 }
+};

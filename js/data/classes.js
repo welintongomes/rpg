@@ -1,0 +1,6 @@
+export const CLS = {
+  warrior: { name: 'Guerreiro', icon: '⚔️', spr: '🧔', desc: 'Força bruta inigualável. Alto HP e DEF.', base: { hp: 165, mp: 30, atk: 28, def: 22, spd: 9, crit: 5, mp_power: 0.5 }, skills: ['slash', 'shield_bash', 'battle_cry', 'whirlwind'], color: '#e74c3c', w: { hp: .9, mp: .15, atk: .9, def: .9, spd: .35 } },
+  mage: { name: 'Mago', icon: '🔮', spr: '🧙', desc: 'Magia arcana devastadora. Alto dano mágico.', base: { hp: 80, mp: 135, atk: 12, def: 8, spd: 11, crit: 12, mp_power: 2.2 }, skills: ['fireball', 'ice_shard', 'thunder', 'arcane_blast'], color: '#9b59b6', w: { hp: .25, mp: .98, atk: .95, def: .2, spd: .5 } },
+  rogue: { name: 'Ladino', icon: '🗡️', spr: '🥷', desc: 'Velocidade extrema e críticos mortais.', base: { hp: 100, mp: 55, atk: 22, def: 13, spd: 23, crit: 30, mp_power: 0.8 }, skills: ['backstab', 'poison', 'smoke_bomb', 'shadow_strike'], color: '#2ecc71', w: { hp: .4, mp: .28, atk: .7, def: .28, spd: .98 } },
+  paladin: { name: 'Paladino', icon: '🛡️', spr: '🦸', desc: 'Guerreiro sagrado. Combate e cura divina.', base: { hp: 130, mp: 90, atk: 20, def: 20, spd: 10, crit: 7, mp_power: 1.25 }, skills: ['holy_strike', 'heal', 'divine_shield', 'smite'], color: '#f39c12', w: { hp: .72, mp: .72, atk: .6, def: .72, spd: .4 } }
+};

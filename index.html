@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chronicles of Aethoria</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+
+<!-- Puxando o CSS -->
+    <link rel="stylesheet" href="./css/game.css">
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+<div id="xp-bar"><div id="xp-fill" style="width:0%"></div></div>
+
+<div id="hud">
+  <div class="hud-name" id="hud-name">Herói</div>
+  <div class="hud-lv" id="hud-lv">LV 1</div>
+  <div class="hud-bars">
+    <div class="hud-row">
+      <span class="hud-lbl" style="color:var(--hp)">HP</span>
+      <div class="hud-bar"><div class="hud-fill hp-fill" id="hud-hp" style="width:100%"></div></div>
+      <span class="hud-num" id="hud-hptxt">100/100</span>
+    </div>
+    <div class="hud-row">
+      <span class="hud-lbl" style="color:var(--mp)">MP</span>
+      <div class="hud-bar"><div class="hud-fill mp-fill" id="hud-mp" style="width:100%"></div></div>
+      <span class="hud-num" id="hud-mptxt">50/50</span>
+    </div>
+  </div>
+  <button id="audio-btn" class="btn btn-ghost" style="padding:4px 8px; font-size:10px; margin-left:auto" onclick="toggleAudio()">🔇</button>
+  <div class="hud-gold" id="hud-gold">🪙 0</div>
+</div>
+
+<div id="game">
+
+<!-- TITLE -->
+<div class="screen active" id="title-screen">
+  <div class="t-sub">⚔ Uma Epopeia Aguarda ⚔</div>
+  <div class="t-main">Chronicles<br>of Aethoria</div>
+  <div class="t-tag">Shadows Arise</div>
+  <div class="sep"></div>
+  <div class="title-btns">
+    <button class="btn btn-lg btn-gold" onclick="goTo('creation-screen');initCreation()">▶ Nova Aventura</button>
+    <button class="btn btn-lg btn-ghost" onclick="openSaveScreen('load')">📂 Continuar Jogo</button>
+  </div>
+  <div class="title-hint">Clique para começar</div>
+</div>
+
+<!-- CREATION -->
+<div class="screen" id="creation-screen">
+  <div class="cr-title">✦ Criar Personagem ✦</div>
+  <div class="name-wrap">
+    <div class="name-lbl">Nome do Herói</div>
+    <input class="name-inp" id="hero-name" type="text" placeholder="Digite seu nome..." maxlength="16" oninput="validateForm()">
+  </div>
+  <div class="sep"></div>
+  <div style="font-family:'Press Start 2P',monospace;font-size:9px;color:var(--text-dim);text-align:center">Escolha sua Classe</div>
+  <div class="class-grid" id="class-grid"></div>
+  <div style="display:flex;gap:13px">
+    <button class="btn btn-md btn-ghost" onclick="goTo('title-screen')">← Voltar</button>
+    <button class="btn btn-md btn-gold" id="start-btn" onclick="startGame()" disabled>⚔ Iniciar Aventura</button>
+  </div>
+</div>
+
+<!-- WORLD -->
+<div class="screen" id="world-screen">
+  <div class="world-title">🗺 Mapa de Aethoria</div>
+  <div class="world-sub">Escolha seu Destino</div>
+  <div class="zones-grid" id="zones-grid"></div>
+  <div class="world-acts">
+    <button class="btn btn-sm btn-ghost" onclick="goTo('town-screen')">🏘 Cidade</button>
+    <button class="btn btn-sm btn-ghost" onclick="openSaveScreen('save')">💾 Salvar</button>
+    <button class="btn btn-sm btn-ghost" onclick="goTo('status-screen');renderStatus()">📊 Status</button>
+    <button class="btn btn-sm btn-ghost" onclick="goTo('inventory-screen');renderInventory()">🎒 Inventário</button>
+  </div>
+</div>
+
+<!-- TOWN -->
+<div class="screen" id="town-screen">
+  <div class="town-title">🏘 Cidade de Aethoria</div>
+  <div class="town-desc">"Um refúgio de paz em terras de guerra..."</div>
+  <div class="town-grid">
+    <div class="to" onclick="goTo('quest-screen');renderQuestBoard()"><div class="to-icon">📜</div><div class="to-name">A Guilda</div><div class="to-desc">Contratos Diários</div></div>
+    <div class="to" onclick="goTo('study-screen');renderLibrary()"><div class="to-icon">📚</div><div class="to-name">Biblioteca</div><div class="to-desc">Importar Cartas</div></div>
+    <div class="to" onclick="goTo('shop-screen');renderShop('weapons')"><div class="to-icon">⚔</div><div class="to-name">Ferreiro</div><div class="to-desc">Armas e armaduras</div></div>
+    <div class="to" onclick="goTo('shop-screen');renderShop('potions')"><div class="to-icon">🧪</div><div class="to-name">Alquimista</div><div class="to-desc">Poções e itens</div></div>
+    <div class="to" onclick="goTo('forge-screen');renderForge()"><div class="to-icon">🔨</div><div class="to-name">A Grande Forja</div><div class="to-desc">Upar equipamentos</div></div>
+    <div class="to" onclick="innRest()"><div class="to-icon">🛏</div><div class="to-name">Pousada</div><div class="to-desc">Descansar (50🪙)</div></div>
+    <div class="to" onclick="goTo('inventory-screen');renderInventory()"><div class="to-icon">🎒</div><div class="to-name">Inventário</div><div class="to-desc">Gerenciar itens</div></div>
+    <div class="to" onclick="goTo('status-screen');renderStatus()"><div class="to-icon">📊</div><div class="to-name">Status</div><div class="to-desc">Ver atributos</div></div>
+    <div class="to" onclick="goTo('world-screen')"><div class="to-icon">🗺</div><div class="to-name">Mapa</div><div class="to-desc">Voltar ao mundo</div></div>
+  </div>
+  <button class="btn btn-md btn-ghost" style="margin-top:8px" onclick="goTo('world-screen')">← Mapa Mundial</button>
+</div>
+<!-- QUEST SCREEN (A GUILDA) -->
+<div class="screen" id="quest-screen" style="padding:70px 18px 16px;gap:12px;overflow-y:auto">
+  <div class="shop-top">
+    <div class="shop-title">📜 Mural de Contratos</div>
+  </div>
+  <div id="quest-timer" style="font-family:'Press Start 2P',monospace;font-size:8px;color:var(--text-dim);text-align:center;margin-bottom:10px;background:var(--bg-panel);padding:8px;border:1px dashed var(--gold)">
+    Buscando novos contratos...
+  </div>
+  <div class="shop-items" id="quest-list" style="display:flex;flex-direction:column;gap:12px"></div>
+  <button class="btn btn-md btn-ghost" onclick="goTo('town-screen')" style="margin-top:auto">← Voltar à Cidade</button>
+</div>
+<!-- SHOP -->
+<div class="screen" id="shop-screen">
+  <div class="shop-top">
+    <div class="shop-title" id="shop-title">⚔ Ferreiro</div>
+    <div class="shop-tabs">
+      <button class="stab on" id="stab-weapons" onclick="renderShop('weapons')">⚔ Armas</button>
+      <button class="stab" id="stab-armor" onclick="renderShop('armor')">🛡 Armadura</button>
+      <button class="stab" id="stab-accessories" onclick="renderShop('accessories')">💍 Acess.</button>
+      <button class="stab" id="stab-potions" onclick="renderShop('potions')">🧪 Poções</button>
+      <button class="stab" id="stab-sell" onclick="renderSell()" style="color:var(--red)">💰 Vender</button>
+    </div>
+    <div class="shop-gold">🪙 <span id="shop-gold-val">0</span></div>
+  </div>
+  <div class="shop-items" id="shop-items"></div>
+  <button class="btn btn-md btn-ghost" onclick="goTo('town-screen')">← Cidade</button>
+</div>
+<!-- FORGE -->
+<div class="screen" id="forge-screen" style="padding:70px 18px 16px;gap:12px;overflow-y:auto">
+  <div class="shop-top">
+    <div class="shop-title">🔨 A Grande Forja</div>
+    <div class="shop-gold">🪙 <span id="forge-gold-val">0</span></div>
+  </div>
+  <div style="font-family:'Press Start 2P',monospace;font-size:8px;color:var(--text-dim);margin-bottom:10px">Evolua seus itens. O custo aumenta a cada nível!</div>
+  <div class="shop-items" id="forge-items"></div>
+  <button class="btn btn-md btn-ghost" onclick="goTo('town-screen')" style="margin-top:auto">← Voltar à Cidade</button>
+</div>
+<!-- INVENTORY -->
+<div class="screen" id="inventory-screen">
+  <div class="section-title">🎒 Inventário & Equipamentos</div>
+  <div class="inv-layout">
+    <div class="panel">
+      <div class="panel-t">⚔ EQUIPAMENTOS</div>
+      <div id="eq-slots"></div>
+    </div>
+    <div class="panel">
+      <div class="panel-t">🎒 ITENS (clique p/ usar)</div>
+      <div class="inv-items" id="inv-items"></div>
+    </div>
+  </div>
+  <button class="btn btn-md btn-ghost" style="margin-top:8px" onclick="goTo('world-screen')">← Voltar</button>
+</div>
+<!-- STUDY SCREEN -->
+<!-- STUDY SCREEN (BIBLIOTECA) -->
+<div class="screen" id="study-screen" style="padding:70px 18px 16px;gap:12px;overflow-y:auto;position:relative">
+  <div class="shop-top">
+    <div class="shop-title">📚 Biblioteca do Saber</div>
+  </div>
+  
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+    <button class="btn btn-sm btn-gold" onclick="openImportModal()">📥 Importar</button>
+    <button class="btn btn-sm btn-ghost" onclick="openExportModal()" style="border-color:var(--cyan);color:var(--cyan)">📤 Exportar</button>
+  </div>
+
+  <div class="shop-items" id="library-list" style="display:flex;flex-direction:column;max-height: 500px;overflow: scroll;">
+    <!-- As cartas aparecerão aqui -->
+  </div>
+  
+  <button class="btn btn-md btn-ghost" onclick="goTo('town-screen')" style="margin-top:auto">← Voltar à Cidade</button>
+
+<!-- MODAL DE IMPORTAÇÃO -->
+  <div id="import-modal" style="display:none;position:absolute;inset:0;background:rgba(6,6,16,0.95);z-index:50;flex-direction:column;padding:20px;justify-content:center">
+    <div class="shop-title" style="margin-bottom:10px">📥 Importar Dados</div>
+    
+    <!-- O NOVO BOTÃO DE ARQUIVO VEM AQUI -->
+    <input type="file" id="file-import-input" accept=".txt,.json" style="display:none" onchange="handleFileUpload(event)">
+    <button class="btn btn-sm btn-ghost" onclick="document.getElementById('file-import-input').click()" style="margin-bottom:10px;border-color:var(--cyan);color:var(--cyan)">📂 Carregar Arquivo (.txt ou .json)</button>
+    
+    <div style="font-family:'Press Start 2P',monospace;font-size:7px;color:var(--text-dim);margin-bottom:10px;line-height:1.6">Ou cole o texto das cartas manualmente abaixo:</div>
+    <textarea id="importTA" style="width:100%;height:180px;background:var(--bg-panel);color:var(--text);border:1px solid var(--border);padding:10px;font-family:monospace;font-size:12px;margin-bottom:10px" placeholder="Exemplo: Apple   Maçã   I eat an apple..."></textarea>
+    <div style="display:flex;gap:10px">
+      <button class="btn btn-md btn-gold" style="flex:1" onclick="executeImport()">Salvar Cartas</button>
+      <button class="btn btn-md btn-ghost" style="flex:1" onclick="closeStudyModals()">Cancelar</button>
+    </div>
+  </div>
+
+  <!-- MODAL DE EDIÇÃO -->
+  <div id="edit-modal" style="display:none;position:absolute;inset:0;background:rgba(6,6,16,0.95);z-index:50;flex-direction:column;padding:20px;justify-content:center;overflow-y:auto">
+    <div class="shop-title" style="margin-bottom:10px">✏️ Editar Carta</div>
+    <input type="hidden" id="edit-id">
+    
+    <label style="font-size:11px;color:var(--gold);margin-top:8px">Pergunta / Palavra</label>
+    <input id="edit-word" type="text" style="background:var(--bg-panel);color:var(--text);border:1px solid var(--border);padding:8px;margin-bottom:6px">
+    
+    <label style="font-size:11px;color:var(--gold)">Resposta / Definição</label>
+    <input id="edit-def" type="text" style="background:var(--bg-panel);color:var(--text);border:1px solid var(--border);padding:8px;margin-bottom:6px">
+    
+    <label style="font-size:11px;color:var(--gold)">Categoria</label>
+    <input id="edit-cat" type="text" style="background:var(--bg-panel);color:var(--text);border:1px solid var(--border);padding:8px;margin-bottom:6px">
+    
+    <label style="font-size:11px;color:var(--gold)">Ícone / Emoji</label>
+    <input id="edit-icon" type="text" style="background:var(--bg-panel);color:var(--text);border:1px solid var(--border);padding:8px;margin-bottom:15px">
+    
+    <div style="display:flex;gap:10px">
+      <button class="btn btn-md btn-gold" style="flex:1" onclick="saveCardEdit()">Salvar</button>
+      <button class="btn btn-md btn-ghost" style="flex:1" onclick="closeStudyModals()">Cancelar</button>
+    </div>
+  </div>
+
+  <!-- MODAL DE EXPORTAÇÃO -->
+  <div id="export-modal" style="display:none;position:absolute;inset:0;background:rgba(6,6,16,0.95);z-index:50;flex-direction:column;padding:20px;justify-content:center">
+    <div class="shop-title" style="margin-bottom:10px">📤 Exportar Dados</div>
+    
+    <label style="font-size:11px;color:var(--gold);margin-bottom:4px">O que exportar?</label>
+    <select id="export-type" onchange="updateExportFilters()" style="background:var(--bg-panel);color:var(--text);border:1px solid var(--border);padding:10px;margin-bottom:15px;font-family:'Cinzel',serif">
+      <option value="cards">📚 Cartas (Estudos)</option>
+      <option value="chars">🦸 Personagens (Saves)</option>
+    </select>
+    
+    <label style="font-size:11px;color:var(--gold);margin-bottom:4px">Filtro</label>
+    <select id="export-filter" style="background:var(--bg-panel);color:var(--text);border:1px solid var(--border);padding:10px;margin-bottom:20px;font-family:'Cinzel',serif">
+      <!-- Opções geradas dinamicamente via JS -->
+    </select>
+
+    <div style="display:flex;gap:10px">
+      <button class="btn btn-md btn-gold" style="flex:1" onclick="executeExport()">Baixar Arquivo</button>
+      <button class="btn btn-md btn-ghost" style="flex:1" onclick="closeStudyModals()">Cancelar</button>
+    </div>
+  </div>
+</div>
+<!-- STATUS -->
+<div class="screen" id="status-screen">
+  <div class="section-title">📊 Status do Herói</div>
+  <div class="status-layout" id="status-layout"></div>
+  <button class="btn btn-md btn-ghost" style="margin-top:12px" onclick="goTo('world-screen')">← Voltar</button>
+</div>
+
+<!-- DUNGEON -->
+<div class="screen" id="dungeon-screen">
+  <div class="dun-header">
+    <div class="dun-name" id="dun-name">Floresta das Sombras</div>
+    <div class="dun-floor" id="dun-floor">Andar 1 / 5</div>
+  </div>
+  <div class="dun-scene"><div id="dun-text" style="animation:fadeIn .5s ease"></div></div>
+  <div class="dun-log" id="dun-log"></div>
+  <div class="dun-acts">
+    <button class="btn btn-sm btn-ghost" onclick="exploreAction()">🗺 Explorar</button>
+    <button class="btn btn-sm btn-ghost" onclick="restDungeon()">💤 Descansar</button>
+    <button class="btn btn-sm btn-ghost" onclick="goTo('world-screen')">🚪 Recuar</button>
+  </div>
+</div>
+
+<!-- BATTLE -->
+<div class="screen" id="battle-screen">
+  <div class="battle-arena" id="battle-arena">
+    <div class="b-entity">
+      <div class="b-sprite" id="b-player-spr">🧙</div>
+      <div class="b-name" id="b-player-name">Herói</div>
+      <div class="b-bar-wrap">
+        <div class="bbar"><div class="bbar-fill hp-fill" id="b-php" style="width:100%"></div></div>
+        <div class="bbar-txt" id="b-php-txt">HP: 100/100</div>
+      </div>
+      <div class="bbar" style="width:100%;max-width:195px;margin-top:4px"><div class="bbar-fill mp-fill" id="b-pmp" style="width:100%"></div></div>
+      <div class="b-status" id="b-p-status"></div>
+    </div>
+    <div class="b-vs">VS</div>
+    <div class="b-entity">
+      <div class="b-sprite" id="b-enemy-spr" style="transform:scaleX(-1)">👺</div>
+      <div class="b-name" id="b-enemy-name">Inimigo</div>
+      <div class="b-bar-wrap">
+        <div class="bbar"><div class="bbar-fill" id="b-ehp" style="width:100%;background:linear-gradient(90deg,#7a1a1a,#c0392b)"></div></div>
+        <div class="bbar-txt" id="b-ehp-txt">HP: 100/100</div>
+      </div>
+      <div style="font-family:'Press Start 2P',monospace;font-size:7px;color:var(--text-dim);text-align:center;margin-top:4px" id="b-estats"></div>
+      <div class="b-status" id="b-e-status"></div>
+    </div>
+    <div class="battle-fx" id="battle-fx"></div>
+  </div>
+  <div class="battle-log" id="battle-log"></div>
+  <div class="battle-acts">
+    <div class="b-panel">
+      <div class="b-tabs">
+        <button class="btab on" onclick="switchBTab('actions',this)">⚔ Ações</button>
+        <button class="btab" onclick="switchBTab('items',this)">🧪 Itens</button>
+      </div>
+      <div id="bpanel-actions">
+        <div class="act-btns">
+          <button class="abtn" onclick="doAttack()">⚔ Atacar</button>
+          <button class="abtn" onclick="doDefend()">🛡 Defender</button>
+          <button class="abtn" onclick="doFlee()">💨 Fugir</button>
+          <!-- No battle-screen, dentro de act-btns, adicione: -->
+  <button class="abtn" style="border-color:var(--cyan);color:var(--cyan)" onclick="openQuiz()">📚 Estudar</button>
+          <button class="abtn" style="opacity:.3;cursor:default" disabled>···</button>
+        </div>
+      </div>
+      <div id="bpanel-items" style="display:none">
+        <div id="b-items-list"></div>
+      </div>
+    </div>
+    <div class="b-panel">
+      <div class="b-panel-t">✨ HABILIDADES</div>
+      <div class="skills-grid" id="skills-grid"></div>
+    </div>
+  </div>
+  <div id="quiz-overlay" style="display:none;position:absolute;inset:0;background:rgba(6,6,16,0.95);z-index:50;flex-direction:column;align-items:center;justify-content:center;padding:20px">
+    <div id="quiz-q" style="font-family:'Cinzel',serif;font-size:22px;color:var(--gold-light);text-align:center;margin-bottom:20px;text-shadow:0 0 10px rgba(201,168,76,0.5)"></div>
+    <div id="quiz-opts" style="display:grid;grid-template-columns:1fr;gap:10px;width:100%;max-width:300px"></div>
+</div>
+</div>
+
+<!-- SAVE SCREEN -->
+<div class="screen" id="save-screen">
+  <div style="text-align:center">
+    <div class="section-title" id="save-title">💾 Salvar Jogo</div>
+    <div style="font-family:'Press Start 2P',monospace;font-size:8px;color:var(--text-dim);margin-top:6px" id="save-sub">Selecione um slot</div>
+  </div>
+  <div class="save-slots" id="save-slots"></div>
+  <button class="btn btn-md btn-ghost" id="save-back" onclick="backFromSave()">← Voltar</button>
+</div>
+
+</div><!-- #game -->
+
+<!-- LEVEL UP -->
+<div id="lvlup-ov">
+  <div class="lvlup-box">
+    <div class="lvlup-title">✨ LEVEL UP! ✨</div>
+    <div id="lvlup-lv" style="font-family:'Press Start 2P',monospace;font-size:13px;color:var(--gold-light);margin-bottom:16px"></div>
+    <div class="lvlup-stats" id="lvlup-stats"></div>
+    <button class="btn btn-md btn-gold" style="margin-top:16px" onclick="closeLvlUp()">Continuar →</button>
+  </div>
+</div>
+
+<!-- GAME OVER -->
+<div id="go-ov">
+  <div class="go-title">💀 GAME OVER 💀</div>
+  <div style="font-family:'Crimson Text',serif;font-size:18px;color:var(--text-dim);font-style:italic">Você caiu nas sombras de Aethoria...</div>
+  <div style="display:flex;gap:14px">
+    <button class="btn btn-md btn-gold" onclick="respawn()">♻ Renascer</button>
+    <button class="btn btn-md btn-ghost" onclick="location.reload()">🏠 Menu</button>
+  </div>
+</div>
+
+<!-- VICTORY -->
+<div id="win-ov">
+  <div class="win-title">🏆 VITÓRIA! 🏆</div>
+  <div id="win-loot" style="font-family:'Press Start 2P',monospace;font-size:9px;color:var(--gold);text-align:center;line-height:2.2"></div>
+  <button class="btn btn-md btn-gold" id="win-btn" onclick="closeVictory()">Continuar →</button>
+</div>
+
+</body>
+<!-- Puxando o JS Principal (O type="module" é o grande segredo aqui) -->
+    <script type="module" src="./js/main.js"></script>
+</html>
